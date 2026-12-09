@@ -21,21 +21,3 @@ index d3b58c479f51b3cf3be04e1f5f08148b97ae8290..978af3b18670db76c82a2d9cdde8dc7c
      /**
       * Gets the {@code ServerBuildInfo}.
       *
-diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 29edd88cb1c4055f90fd05c438263d2a6b619cbe..3cfe61259608b4f28d8b31bd2e6f42a6edebaf3b 100644
---- a/src/main/java/org/bukkit/Server.java
-+++ b/src/main/java/org/bukkit/Server.java
-@@ -2522,6 +2522,13 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
-         }
-         // Purpur end
- 
-+        // Tentacles start
-+        @NotNull
-+        public org.bukkit.configuration.file.YamlConfiguration getTentaclesConfig() {
-+            throw new UnsupportedOperationException("Not supported yet.");
-+        }
-+        // Tentacles end
-+
-         /**
-          * Sends the component to the player
-          *

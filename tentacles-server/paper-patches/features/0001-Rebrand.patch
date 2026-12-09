@@ -18,7 +18,7 @@ index d6024f721a91ade35ae3074b017ff65272740d6e..347504e9b57d82f02ab6cb9addb40bb9
      <!--generated sources are written by the generator, so we don't control their format-->
      <module name="BeforeExecutionExclusionFileFilter">
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 7a389c2ab1441ab1623ac81ad234ba640fae988c..666ea000b8953483bf2c7bfe760177593dcecbc2 100644
+index 0dcaf01335d718d36d039fce18ec7f1f5fe546eb..b138ce92b90d154241fe3678034902178e486291 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 @@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
@@ -31,7 +31,7 @@ index 7a389c2ab1441ab1623ac81ad234ba640fae988c..666ea000b8953483bf2c7bfe76017759
                  .completer(new ConsoleCommandCompleter(this.server))
                  .option(LineReader.Option.COMPLETE_IN_WORD, true);
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
-index 1b0ee48e28aaa68ddb1f28c23d3c5f5f40505c98..45a3f2576fd0cca58dfdeb75a2217674a8291ef8 100644
+index 1b0ee48e28aaa68ddb1f28c23d3c5f5f40505c98..96359f84fe83b02493c989b2facca99e20e3fdd6 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 @@ -32,6 +32,7 @@ public record ServerBuildInfoImpl(
@@ -50,7 +50,7 @@ index 1b0ee48e28aaa68ddb1f28c23d3c5f5f40505c98..45a3f2576fd0cca58dfdeb75a2217674
 +                .orElse(BRAND_TENTACLES_ID), // Purpur - Rebrand // Tentacles
              getManifestAttribute(manifest, ATTRIBUTE_BRAND_NAME)
 -                .orElse(BRAND_PURPUR_NAME), // Purpur - Rebrand
-+                .orElse(BRAND_TENTACLES_NAME), // Purpur - Rebrand
++                .orElse(BRAND_TENTACLES_NAME), // Purpur - Rebrand // Tentacles
              SharedConstants.getCurrentVersion().id(),
              SharedConstants.getCurrentVersion().name(),
              getManifestAttribute(manifest, ATTRIBUTE_BUILD_NUMBER)
@@ -77,7 +77,7 @@ index 554fc2c53b5028c8f89a0ae69a75e075ba4f4435..72e6801b6d9a16d94cb2ecbc7dd0f22c
                  // (async tasks must live with race-conditions if they attempt to cancel between these few lines of code)
              }
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index 6cf4abdde885315d996e3d34f2bdd54cffbd91ed..40483bd1195e8afd7238cb3a3903a156d6d5f18f 100644
+index efcab36817492d7a9943d63ee76b079abfac436b..7e92e24572e94ecd95421c8b22d3d202ca17062e 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
 @@ -75,14 +75,14 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
@@ -89,7 +89,7 @@ index 6cf4abdde885315d996e3d34f2bdd54cffbd91ed..40483bd1195e8afd7238cb3a3903a156
                      logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
                      logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
-                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
+                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing watchdog.timeout-seconds in paper-global.yml but note that this will replace the crash with LARGE lag spikes");
 -                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Purpur bug, please report this to https://github.com/PurpurMC/Purpur/issues"); // Purpur - Rebrand
 +                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Tentacles bug, please report this to https://github.com/PurpurMC/Tentacles/issues"); // Purpur - Rebrand // Tentacles
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");
@@ -98,7 +98,7 @@ index 6cf4abdde885315d996e3d34f2bdd54cffbd91ed..40483bd1195e8afd7238cb3a3903a156
  
                      if (net.minecraft.world.level.Level.lastPhysicsProblem != null) {
                          logger.log(Level.SEVERE, "------------------------------");
-@@ -102,7 +102,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+@@ -102,12 +102,12 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                      }
                      // Paper end
                  } else {
@@ -107,6 +107,12 @@ index 6cf4abdde885315d996e3d34f2bdd54cffbd91ed..40483bd1195e8afd7238cb3a3903a156
                      logger.log(Level.SEVERE, "The server has not responded for " + (currentTime - lastTick) / 1000 + " seconds! Creating thread dump");
                  }
                  // Paper end - Different message for short timeout
+                 logger.log(Level.SEVERE, "------------------------------");
+-                logger.log(Level.SEVERE, "Server thread dump (Look for plugins here before reporting to Purpur!):"); // Paper // Purpur - Rebrand
++                logger.log(Level.SEVERE, "Server thread dump (Look for plugins here before reporting to Tentacles!):"); // Paper // Purpur - Rebrand // Tentacles
+                 FeatureHooks.dumpAllChunkLoadInfo(MinecraftServer.getServer(), isLongTimeout); // Paper - log detailed tick information
+                 WatchdogThread.dumpThread(ManagementFactory.getThreadMXBean().getThreadInfo(MinecraftServer.getServer().getRunningThread().threadId(), Integer.MAX_VALUE), logger);
+                 logger.log(Level.SEVERE, "------------------------------");
 @@ -120,7 +120,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
                          WatchdogThread.dumpThread(thread, logger);
                      }
