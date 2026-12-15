@@ -76,7 +76,6 @@ subprojects {
     }
 
     repositories {
-        mavenCentral()
         maven(paperMavenPublicUrl)
     }
 

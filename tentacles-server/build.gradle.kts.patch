@@ -1,13 +1,13 @@
 --- a/purpur-server/build.gradle.kts
 +++ b/purpur-server/build.gradle.kts
-@@ -34,9 +_,33 @@
+@@ -34,8 +_,32 @@
              outputDir = rootDirectory.dir("paper-server")
          }
      }
 -    activeFork = purpur
 +    //activeFork = purpur // Tentacles
      // Purpur end - Rebrand
- 
++
 +    // Tentacles start - Rebrand
 +    val tentacles = forks.register("tentacles") {
 +        forks = purpur
@@ -31,26 +31,10 @@
 +    }
 +    activeFork = tentacles
 +    // Tentacles end - Rebrand
-+
+ 
      /*updatingMinecraft { // Purpur start - Rebrand - we don't need this
      //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
-     }*/ // Purpur end - Rebrand - we don't need this
-@@ -114,10 +_,14 @@
-     main {
-         java { srcDir("../paper-server/src/main/java") }
-         resources { srcDir("../paper-server/src/main/resources") }
-+        java { srcDir("../purpur-server/src/main/java") }
-+        resources { srcDir("../purpur-server/src/main/resources") }
-     }
-     test {
-         java { srcDir("../paper-server/src/test/java") }
-         resources { srcDir("../paper-server/src/test/resources") }
-+        java { srcDir("../purpur-server/src/test/java") }
-+        resources { srcDir("../purpur-server/src/test/resources") }
-     }
- }
- val log4jPlugins = sourceSets.create("log4jPlugins") {
-@@ -146,7 +_,7 @@
+@@ -134,7 +_,7 @@
  }
  
  dependencies {
@@ -59,7 +43,7 @@
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -202,7 +_,7 @@
+@@ -193,7 +_,7 @@
      implementation("me.lucko:spark-api:0.1-20240720.200737-2")
      implementation("me.lucko:spark-paper:1.10.191")
  
@@ -68,7 +52,7 @@
  }
  
  tasks.jar {
-@@ -217,14 +_,14 @@
+@@ -208,14 +_,14 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",

@@ -18,12 +18,12 @@ index d6024f721a91ade35ae3074b017ff65272740d6e..347504e9b57d82f02ab6cb9addb40bb9
      <!--generated sources are written by the generator, so we don't control their format-->
      <module name="BeforeExecutionExclusionFileFilter">
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 0dcaf01335d718d36d039fce18ec7f1f5fe546eb..b138ce92b90d154241fe3678034902178e486291 100644
+index 62a0ca1cd2ed28c13e8e257300feca01d5fc3f93..5dd92d33497327a3f8aba7a1f000b2c213cd110d 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
-     @Override
-     protected LineReader buildReader(LineReaderBuilder builder) {
+@@ -56,7 +56,7 @@ public final class PaperConsole {
+ 
+     private LineReader buildReader(LineReaderBuilder builder) {
          builder
 -                .appName("Purpur") // Purpur - Rebrand
 +                .appName("Tentacles") // Purpur - Rebrand // Tentacles
