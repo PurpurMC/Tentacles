@@ -72,3 +72,18 @@
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),
              "Git-Branch" to gitBranch,
+@@ -232,10 +_,14 @@
+     main {
+         java { srcDir("../paper-server/src/main/java") }
+         resources { srcDir("../paper-server/src/main/resources") }
++        java { srcDir("../purpur-server/src/main/java") } // Tentacles
++        resources { srcDir("../purpur-server/src/main/resources") } // Tentacles
+     }
+     test {
+         java { srcDir("../paper-server/src/test/java") }
+         resources { srcDir("../paper-server/src/test/resources") }
++        java { srcDir("../purpur-server/src/test/java") } // Tentacles
++        resources { srcDir("../purpur-server/src/test/resources") } // Tentacles
+     }
+ }
+ // Purpur end - Rebrand
